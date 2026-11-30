@@ -311,13 +311,13 @@ function MenuCore() {
       { id: 'sans_moutarde', label: 'Sans moutarde', hint: 'Allergènes renseignés et sans moutarde', test: al('moutarde') },
       { id: 'sans_oeuf', label: 'Sans oeuf', hint: 'Allergènes renseignés et sans œuf', test: al('oeuf') },
       { id: 'sans_piment', label: 'Sans piment', hint: 'D\u2019après le picto piment et les préférences alimentaires', test: function (d) { return !d.piment && !d.allergens['_piment']; } },
-      { id: 'sans_poisson', label: 'Sans poisson', hint: 'Allergènes renseignés, sans poisson et hors sous-catégorie Poisson', test: function (d) { return d.allergKnown && !d.allergens.poisson && nk(d.souscat) !== 'poisson'; } },
+      { id: 'sans_poisson', label: 'Sans poisson', hint: 'D\u2019après la colonne Préférences alimentaires (mention « poisson »)', test: function (d) { return d.allergKnown && !d.allergens.poisson; } },
       { id: 'sans_porc', label: 'Sans porc', hint: 'Allergènes renseignés, sans porc et protéine différente de Porc', test: function (d) { return d.allergKnown && !d.hasPorc; } },
       { id: 'sans_sesame', label: 'Sans sésame', hint: 'Allergènes renseignés et sans sésame', test: al('sesame') },
       { id: 'sans_soja', label: 'Sans soja', hint: 'Allergènes renseignés et sans soja', test: al('soja') },
       { id: 'sans_sulfites', label: 'Sans sulfites', hint: 'Allergènes renseignés et sans sulfites', test: al('sulfites') },
       { id: 'sans_vegetarien', label: 'Sans végétarien', hint: 'Exclut les plats de la sous-catégorie Végétarien', test: function (d) { return !d.isVeggie; } },
-      { id: 'sans_viande', label: 'Sans viande', hint: 'Exclut la sous-catégorie Viande (bœuf, porc…)', test: function (d) { return nk(d.souscat) !== 'viande' && ['boeuf', 'porc', 'veau', 'agneau'].indexOf(nk(d.prot)) < 0; } },
+      { id: 'sans_viande', label: 'Sans viande', hint: 'D\u2019après la colonne Préférences alimentaires (mention « viande »)', test: function (d) { return d.allergKnown && !d.allergens._viande; } },
       { id: 'sans_volaille', label: 'Sans volaille', hint: 'Exclut la sous-catégorie Volaille (poulet, dinde, canard)', test: function (d) { return nk(d.souscat) !== 'volaille' && ['poulet', 'dinde', 'canard'].indexOf(nk(d.prot)) < 0; } }
     ];
     site.forEach(function (x) { x.group = 'sans'; f.push(x); });
