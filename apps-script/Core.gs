@@ -30,7 +30,7 @@ function MenuCore() {
   var SOLD_UNDER_OLD_CODE = ['KD121', 'KD128', 'KD130', 'KD171', 'KD173', 'KT126'];
 
   // Mots reconnus mais qui ne sont pas des allergènes (préférences)
-  var KNOWN_OTHER = ['viande', 'volaille', 'boeuf', 'veau', 'agneau', 'canard', 'dinde', 'poulet', 'coriandre', 'epice', 'vegetarien', 'vegetalien', 'fruit de mer'];
+  var KNOWN_OTHER = ['viande', 'volaille', 'boeuf', 'veau', 'agneau', 'canard', 'dinde', 'poulet', 'coriandre', 'piment', 'epice', 'vegetarien', 'vegetalien', 'fruit de mer'];
 
   var DEFAULT_SETTINGS = {
     criteria: { protplus: 30, leger: 350, keto: 15, lowcarb: 30, lowsalt: 2 },
@@ -310,7 +310,7 @@ function MenuCore() {
       { id: 'sans_mollusques', label: 'Sans mollusque', hint: 'Allergènes renseignés et sans mollusques', test: function (d) { return d.allergKnown && !d.allergens.mollusques && !/st jacques|saint jacques|moule|calamar|encornet|poulpe/.test(txt(d)); } },
       { id: 'sans_moutarde', label: 'Sans moutarde', hint: 'Allergènes renseignés et sans moutarde', test: al('moutarde') },
       { id: 'sans_oeuf', label: 'Sans oeuf', hint: 'Allergènes renseignés et sans œuf', test: al('oeuf') },
-      { id: 'sans_piment', label: 'Sans piment', hint: 'D\u2019après le picto piment et le nom du plat (à confirmer par la R&D)', test: function (d) { return !d.piment && !SPICY.test(nk(d.nom)) && !/pimente/.test(nk(d.nom)); } },
+      { id: 'sans_piment', label: 'Sans piment', hint: 'D\u2019après le picto piment, les préférences alimentaires et le nom du plat', test: function (d) { return !d.piment && !d.allergens['_piment'] && !SPICY.test(nk(d.nom)) && !/pimente/.test(nk(d.nom)); } },
       { id: 'sans_poisson', label: 'Sans poisson', hint: 'Allergènes renseignés, sans poisson et hors sous-catégorie Poisson', test: function (d) { return d.allergKnown && !d.allergens.poisson && nk(d.souscat) !== 'poisson'; } },
       { id: 'sans_porc', label: 'Sans porc', hint: 'Allergènes renseignés, sans porc et protéine différente de Porc', test: function (d) { return d.allergKnown && !d.hasPorc; } },
       { id: 'sans_sesame', label: 'Sans sésame', hint: 'Allergènes renseignés et sans sésame', test: al('sesame') },
