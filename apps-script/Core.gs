@@ -297,28 +297,28 @@ function MenuCore() {
     var SEAFOOD = /crevette|st jacques|saint jacques|moule|calamar|encornet|poulpe|homard|langoustine|gambas/;
     var SPICY = /piment|chili|harissa|sriracha|jalapeno|espelette/;
     var site = [
-      { id: 'sans_boeuf', label: 'Sans boeuf', hint: 'Type de protéine différent de Bœuf', test: function (d) { return nk(d.prot) !== 'boeuf' && !d.allergens._boeuf; } },
+      { id: 'sans_boeuf', label: 'Sans boeuf', hint: 'D\u2019après la colonne Préférences alimentaires (mention « bœuf »)', test: function (d) { return d.allergKnown && !d.allergens._boeuf; } },
       { id: 'sans_arachide', label: 'Sans cacahuètes', hint: 'Allergènes renseignés et sans arachide', test: al('arachide') },
       { id: 'sans_celeri', label: 'Sans céleri', hint: 'Allergènes renseignés et sans céleri', test: al('celeri') },
-      { id: 'sans_coriandre', label: 'Sans coriandre', hint: 'Coriandre absente de la liste d\u2019ingrédients (à confirmer par la R&D)', test: function (d) { return !!d.ingr && !/coriandre/.test(nk(d.ingr)) && !d.allergens._coriandre; } },
-      { id: 'sans_crustaces', label: 'Sans crustacés', hint: 'Allergènes renseignés et sans crustacés', test: function (d) { return d.allergKnown && !d.allergens.crustaces && !/crevette|homard|langoustine|gambas/.test(txt(d)); } },
-      { id: 'sans_epices', label: 'Sans épicés', hint: 'Pas encore disponible : aucune colonne « épicé » dans les fichiers R&D', unavailable: true, test: function () { return false; } },
+      { id: 'sans_coriandre', label: 'Sans coriandre', hint: 'D\u2019après la colonne Préférences alimentaires (mention « coriandre »)', test: function (d) { return d.allergKnown && !d.allergens._coriandre; } },
+      { id: 'sans_crustaces', label: 'Sans crustacés', hint: 'D\u2019après la colonne Préférences alimentaires (mention « crustacés »)', test: al('crustaces') },
+      { id: 'sans_epices', label: 'Sans épicés', hint: 'D\u2019après la colonne Préférences alimentaires (mention « épicé »)', test: function (d) { return d.allergKnown && !d.allergens._epice; } },
       { id: 'sans_coque', label: 'Sans fruits à coques', hint: 'Allergènes renseignés et sans fruits à coque', test: al('coque') },
-      { id: 'sans_fruitsdemer', label: 'Sans fruits de mer', hint: 'Sans crustacés ni mollusques', test: function (d) { return d.allergKnown && !d.allergens.crustaces && !d.allergens.mollusques && !d.allergens['_fruit de mer'] && !SEAFOOD.test(txt(d)); } },
+      { id: 'sans_fruitsdemer', label: 'Sans fruits de mer', hint: 'D\u2019après la colonne Préférences alimentaires (mention « fruits de mer », « crustacés » ou « mollusques »)', test: function (d) { return d.allergKnown && !d.allergens.crustaces && !d.allergens.mollusques && !d.allergens['_fruit de mer']; } },
       { id: 'sans_gluten', label: 'Sans gluten', hint: 'Allergènes renseignés et sans gluten', test: al('gluten') },
       { id: 'sans_lait', label: 'Sans lait', hint: 'Allergènes renseignés et sans lait', test: al('lait') },
-      { id: 'sans_mollusques', label: 'Sans mollusque', hint: 'Allergènes renseignés et sans mollusques', test: function (d) { return d.allergKnown && !d.allergens.mollusques && !/st jacques|saint jacques|moule|calamar|encornet|poulpe/.test(txt(d)); } },
+      { id: 'sans_mollusques', label: 'Sans mollusque', hint: 'D\u2019après la colonne Préférences alimentaires (mention « mollusques »)', test: al('mollusques') },
       { id: 'sans_moutarde', label: 'Sans moutarde', hint: 'Allergènes renseignés et sans moutarde', test: al('moutarde') },
       { id: 'sans_oeuf', label: 'Sans oeuf', hint: 'Allergènes renseignés et sans œuf', test: al('oeuf') },
       { id: 'sans_piment', label: 'Sans piment', hint: 'D\u2019après le picto piment et les préférences alimentaires', test: function (d) { return !d.piment && !d.allergens['_piment']; } },
       { id: 'sans_poisson', label: 'Sans poisson', hint: 'D\u2019après la colonne Préférences alimentaires (mention « poisson »)', test: function (d) { return d.allergKnown && !d.allergens.poisson; } },
-      { id: 'sans_porc', label: 'Sans porc', hint: 'Allergènes renseignés, sans porc et protéine différente de Porc', test: function (d) { return d.allergKnown && !d.hasPorc; } },
+      { id: 'sans_porc', label: 'Sans porc', hint: 'D\u2019après la colonne Préférences alimentaires (mention « porc »)', test: al('porc') },
       { id: 'sans_sesame', label: 'Sans sésame', hint: 'Allergènes renseignés et sans sésame', test: al('sesame') },
       { id: 'sans_soja', label: 'Sans soja', hint: 'Allergènes renseignés et sans soja', test: al('soja') },
       { id: 'sans_sulfites', label: 'Sans sulfites', hint: 'Allergènes renseignés et sans sulfites', test: al('sulfites') },
-      { id: 'sans_vegetarien', label: 'Sans végétarien', hint: 'Exclut les plats de la sous-catégorie Végétarien', test: function (d) { return !d.isVeggie; } },
+      { id: 'sans_vegetarien', label: 'Sans végétarien', hint: 'D\u2019après la colonne Préférences alimentaires (mention « végétarien »)', test: function (d) { return d.allergKnown && !d.allergens._vegetarien; } },
       { id: 'sans_viande', label: 'Sans viande', hint: 'D\u2019après la colonne Préférences alimentaires (mention « viande »)', test: function (d) { return d.allergKnown && !d.allergens._viande; } },
-      { id: 'sans_volaille', label: 'Sans volaille', hint: 'Exclut la sous-catégorie Volaille (poulet, dinde, canard)', test: function (d) { return nk(d.souscat) !== 'volaille' && ['poulet', 'dinde', 'canard'].indexOf(nk(d.prot)) < 0; } }
+      { id: 'sans_volaille', label: 'Sans volaille', hint: 'D\u2019après la colonne Préférences alimentaires (mention « volaille »)', test: function (d) { return d.allergKnown && !d.allergens._volaille; } }
     ];
     site.forEach(function (x) { x.group = 'sans'; f.push(x); });
     return f;
